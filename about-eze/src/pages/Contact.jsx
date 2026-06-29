@@ -1,5 +1,6 @@
 import Footer from '../components/Footer.jsx'
 import Navbar from '../components/Navbar.jsx';
+// import Form from 'https://formspree.io/f/xaqzvnge'
 
 const Contact = () => {
 
@@ -24,18 +25,18 @@ const Contact = () => {
           
           <div className="form-and-details-box">
             <div className="form-column">
-              <form >
+              <form action='https://formspree.io/f/xaqzvnge' method='post'>
                 <div className="input-group">
                   <label htmlFor="name">Full Name</label>
-                  <input type="text" id="name" required />
+                  <input name='Full Name' type="text" id="name" required />
                 </div>
                 <div className="input-group">
                   <label htmlFor="email">E-mail</label>
-                  <input type="email" id="email" required />
+                  <input name='Email' type="email" id="email" required />
                 </div>
                 <div className="input-group">
                   <label htmlFor="message">Message</label>
-                  <input type="text" id="message" required />
+                  <input name='Message' type="text" id="message" required />
                 </div>
                 <button type="submit" className="submit-btn">Contact Me</button>
               </form>

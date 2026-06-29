@@ -1,43 +1,86 @@
-import '../App.css';
-import Logo from '../assets/Neze Logo.png';
-import {Link} from 'react-router-dom';
-// import Contact from '../pages/Contact.jsx'
-// import About from '../pages/About.jsx'
+import { useState } from "react";
+import "../App.css";
+import Logo from "../assets/Neze Logo.png";
+import { Link } from "react-router-dom";
+import { FaBars, FaTimes } from "react-icons/fa";
 
-const Navbar = () =>{
-    return(
-        <>
-           <main className="header-main">
-          <img 
-            style={{ width: '120px', height: 'auto' }} 
-            src={Logo} 
-            alt="Neze" 
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen((prev) => !prev);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  return (
+    <>
+      <main className="header-main">
+        <Link to="/" onClick={closeMenu}>
+          <img
+            style={{ width: "120px", height: "auto", cursor: "pointer" }}
+            src={Logo}
+            alt="Neze"
           />
-          <nav className="hide-link">
-            <a className="at1" href="#work">WORK</a>
-            <a className="at1" href="#services">SERVICES</a>
-            <Link to='/About'>About</Link>
-            <Link to='./Contact'>Contact</Link>
-          </nav>
+        </Link>
+        <nav className="hide-link" >
+          <Link className="at1" to="/#work" onClick={closeMenu}>
+            WORK
+          </Link>
+          <Link className="at1" to="/#services" onClick={closeMenu}>
+            SERVICES
+          </Link>
+          <Link className="at1" to="/about" onClick={closeMenu}>
+            About
+          </Link>
+          <Link className="at1" to="/contact" onClick={closeMenu}>
+            Contact
+          </Link>
+        </nav>
 
-          <a className="hire" href="#contact">HIRE ME</a>
+        <Link className="hire" to="/#contact" onClick={closeMenu}>
+          HIRE ME
+        </Link>
 
-          <div className="allmenu">
-            <i 
-              className="fa-solid fa-bars" 
-              id="menu" 
-              style={{ width: '80px' }} 
-            //   onClick={seeMenuNav}
-            ></i>
-            <i 
-              className="fa-solid fa-x" 
-              id="close" 
-            //   onClick={hideMenuNav}
-            ></i>
-          </div>
-        </main>
-        </>
-    )
-}
+        <div className="allmenu" onClick={toggleMenu}>
+          {menuOpen ? (
+            <FaTimes
+              id="close"
+              style={{ width: "80px", height: "30px", color: "#DEE5FF" }}
+            />
+          ) : (
+            <FaBars
+              id="menu"
+              style={{ width: "80px", height: "30px", color: "#DEE5FF" }}
+            />
+          )}
+        </div>
+      </main>
 
-export default Navbar
+      {/* Mobile Menu Panel */}
+      <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
+        <nav className="mobile-nav">
+          <Link className="mobile-link" to="/#work" onClick={closeMenu}>
+            WORK
+          </Link>
+          <Link className="mobile-link" to="/#services" onClick={closeMenu}>
+            SERVICES
+          </Link>
+          <Link className="mobile-link" to="/about" onClick={closeMenu}>
+            About
+          </Link>
+          <Link className="mobile-link" to="/contact" onClick={closeMenu}>
+            Contact
+          </Link>
+          <Link className="mobile-hire" to="/#contact" onClick={closeMenu}>
+            HIRE ME
+          </Link>
+        </nav>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;

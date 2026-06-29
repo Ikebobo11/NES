@@ -4,8 +4,8 @@ import Journey from '../assets/journey.jfif';
 import Face from '../assets/resized-face.jpg';
 import Booking from '../assets/booking.jfif'
 import Footer from '../components/Footer.jsx'
-
-
+import {Link} from 'react-router-dom'
+import Ecom from '../assets/ecom.jfif'
 
 
   
@@ -222,15 +222,15 @@ const Home = () => {
           <div className="project-card">
             <div className="project-image-wrapper">
               <img 
-                src="https://via.placeholder.com/400x250" 
+                src={Ecom}
                 alt="AI Chat Interface" 
                 className="project-image" 
               />
             </div>
             <div className="project-details">
-              <h3 className="project-name">Youtube clone</h3>
+              <h3 className="project-name">ECommerce</h3>
               <a 
-                href="https://example.com/project-three" 
+                href="https://ikebobo11.github.io/Final-Project/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="project-link-icon"
@@ -303,7 +303,7 @@ const Home = () => {
       </div>
     </section>
     {/* Contact form section */}
-            <section id="contact">
+            {/* <section id="contact">
                 <div className="page-wrapper">
       <div className="contact-container">
         <h2>Get in touch</h2>
@@ -348,7 +348,9 @@ const Home = () => {
         </form>
       </div>
     </div>
-    </section>
+    </section> */}
+    <Link to='/contact' style={{textDecoration:'none', borderRadius:'20px', padding:'30px', display:'block', maxWidth:'200px',
+      marginBlock:'20px', marginInline:'auto', textAlign:'center', backgroundColor:'blue', color:'white'}}>Contact Me</Link>
     <Footer />
 
     
