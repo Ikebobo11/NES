@@ -16,25 +16,11 @@ const AboutMe = () => {
         
         {/* Left Side: Content Section */}
         <div className="text-section">
-          <h1 className="greeting-heading">
-            Neze <span className="wave-emoji" role="img" aria-label="waving hand">👋🏽</span>
+          <h1 className="greeting-heading animate-fade-left init-hidden">
+            Neze <span className="wave-emoji animate-float" role="img" aria-label="waving hand"></span>
           </h1>
           
-          {/* <p className="intro-text">
-            I'm <strong>Devasya</strong> and I like to think of myself as a <strong>Pi-shaped (π) designer</strong>. 
-            I'm someone who thrives in high-impact environments while creating thoughtful, meaningful user experiences. 
-            I'm passionate about exploring new challenges, <strong>learning from different industries</strong>, & working closely with others to craft solutions that genuinely connect with people.
-          </p>
-          
-          <p className="description-text">
-            What drives me is a fascination with <strong>how people interact with the world around them</strong>—whether 
-            it's the excitement of unboxing a new phone, the smoothness of a luxury flight, or the simple joy of using a well-designed app. 
-            <strong>These experiences remind me why I got into design: to create moments that feel rewarding & impactful.</strong> 
-            When I'm not designing, you'll probably find me geeking out about <strong>aviation</strong>, playing <strong>badminton</strong>, or talking endlessly about <strong>travel</strong>, <strong>music</strong>, or <strong>movies</strong>. 
-            I'm always curious, always exploring, & always looking to stay ahead of the curve.
-          </p> */}
-
-          <p style={{color:'white' }}>
+          <p className="animate-fade-up init-hidden stagger-1" style={{color:'white' }}>
 
             ## About Me
 
@@ -48,7 +34,7 @@ My goal is simple: **use technology to help brands grow and succeed online.**
         </div>
 
         {/* Right Side: Image Section */}
-        <div className="profile-image-section">
+        <div className="profile-image-section animate-fade-right init-hidden stagger-2">
           <img 
             src={MySelf}
             alt="Devasya looking upwards" 

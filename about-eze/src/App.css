@@ -4,11 +4,11 @@ a {
 }
 .header-main {
   position: fixed;
-  top: 0px;
+  top: 30px;
+  left: 0;
+  right: 0;
   z-index: 2;
-  width: 100%;
-  margin-top: 30px;
-  margin-inline: 30px;
+  width: auto;
   font-size: 12px;
   display: flex;
   justify-content: space-between;
@@ -18,7 +18,7 @@ a {
   padding-block: 20px 20px;
   img {
   }
-  nav {
+  .pel {
     display: flex;
     gap: 50px;
     font-family: "Playfair Display", serif;
@@ -106,6 +106,9 @@ a {
   .hide-link {
     display: none;
   }
+  .pel{
+    display:none ;
+  }
 
   .hire {
     display: none;
@@ -115,6 +118,11 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .header-main {
+    margin-inline: 0;
+    padding-inline: 15px;
   }
 }
 

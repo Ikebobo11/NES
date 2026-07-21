@@ -18,7 +18,7 @@ const Navbar = () => {
   return (
     <>
       <main className="header-main">
-        <Link to="/" onClick={closeMenu}>
+        <Link to="/" onClick={closeMenu} className="animate-fade-left init-hidden">
           <img
             style={{ width: "120px", height: "auto", cursor: "pointer" }}
             src={Logo}
@@ -26,34 +26,36 @@ const Navbar = () => {
           />
         </Link>
         <nav className="hide-link" >
-          <Link className="at1" to="/#work" onClick={closeMenu}>
+          <div className="pel">
+          <Link className="at1 link-slide" to="/#work" onClick={closeMenu}>
             WORK
           </Link>
-          <Link className="at1" to="/#services" onClick={closeMenu}>
+          <Link className="at1 link-slide" to="/#services" onClick={closeMenu}>
             SERVICES
           </Link>
-          <Link className="at1" to="/about" onClick={closeMenu}>
-            About
+          <Link className="at1 link-slide" to="/about" onClick={closeMenu}>
+            ABOUT
           </Link>
-          <Link className="at1" to="/contact" onClick={closeMenu}>
-            Contact
+          <Link className="at1 link-slide" to="/contact" onClick={closeMenu}>
+            CONTACT
           </Link>
+          </div>
         </nav>
 
-        <Link className="hire" to="/#contact" onClick={closeMenu}>
+        <Link className="hire btn-pulse" to="/#contact" onClick={closeMenu}>
           HIRE ME
         </Link>
 
-        <div className="allmenu" onClick={toggleMenu}>
+        <div className="allmenu animate-fade-right init-hidden" onClick={toggleMenu}>
           {menuOpen ? (
-            <FaTimes
+          <FaTimes
               id="close"
-              style={{ width: "80px", height: "30px", color: "#DEE5FF" }}
+              style={{ width: "30px", height: "30px", color: "#DEE5FF" }}
             />
           ) : (
             <FaBars
               id="menu"
-              style={{ width: "80px", height: "30px", color: "#DEE5FF" }}
+              style={{ width: "30px", height: "30px", color: "#DEE5FF" }}
             />
           )}
         </div>
@@ -62,19 +64,19 @@ const Navbar = () => {
       {/* Mobile Menu Panel */}
       <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
         <nav className="mobile-nav">
-          <Link className="mobile-link" to="/#work" onClick={closeMenu}>
+          <Link className="mobile-link link-slide" to="/#work" onClick={closeMenu}>
             WORK
           </Link>
-          <Link className="mobile-link" to="/#services" onClick={closeMenu}>
+          <Link className="mobile-link link-slide" to="/#services" onClick={closeMenu}>
             SERVICES
           </Link>
-          <Link className="mobile-link" to="/about" onClick={closeMenu}>
+          <Link className="mobile-link link-slide" to="/about" onClick={closeMenu}>
             About
           </Link>
-          <Link className="mobile-link" to="/contact" onClick={closeMenu}>
+          <Link className="mobile-link link-slide" to="/contact" onClick={closeMenu}>
             Contact
           </Link>
-          <Link className="mobile-hire" to="/#contact" onClick={closeMenu}>
+          <Link className="mobile-hire btn-pulse" to="/#contact" onClick={closeMenu}>
             HIRE ME
           </Link>
         </nav>
